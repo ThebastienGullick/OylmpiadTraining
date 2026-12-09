@@ -1,0 +1,51 @@
+#########################################################
+# Closest Palindrome Calculator                         #
+#########################################################
+# will tell you the closest palindrome to the number you input suposidly
+#was going to try MOD 11 Mod 101 Mod 1001 but it got to ocmplicated with logner didgits so this was my final solution
+# took me a hour and 10 minites not the best
+
+
+
+
+
+#get valid number rinput
+x = False
+invalid=""
+while x == False:
+    try:
+        num=int(input(f"{invalid}Enter A Number up to 20 digits"))
+        strnum = str(num)
+        leg = len(strnum)
+        if leg < 20:
+            x=True
+        else:
+            x = False
+    
+    except ValueError:
+        x=False
+        invalid="-Invalid entry try agien-"
+#make sure input isnt all the same number
+numbefore = strnum[0]
+total = 0
+
+for st in strnum:
+    if st == numbefore:
+        total = total + 1
+
+if total == leg:
+    num = num + 1
+    strnum = str(num)
+# halves the number
+middle = (len(strnum) + 1) // 2
+half = strnum[0:middle]
+
+
+#flips the other side around than readds it the hard part 
+halflength= len(half)
+backwords=""
+while halflength != 0:
+    currentnum=half[halflength-1]
+    backwords= backwords+currentnum
+    halflength=halflength-1
+print(f"{half}{backwords}")
