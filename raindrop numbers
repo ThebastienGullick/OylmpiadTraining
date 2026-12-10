@@ -1,0 +1,42 @@
+####################################################################
+# 2025 brittish infomatics oylmpiad                                #
+#Questrion 3: Raindrops Number                                     #
+####################################################################
+
+#part 1 getting the Number
+x = False
+while x == False:
+    try:
+        n=int(input("enter a number"))
+        if n >= 1:
+            if n < 9223372037000000000:
+                x=True
+            else:
+                x=False
+        else:
+            x=False
+    except ValueError:
+        x=False
+        
+ ## the actaul part of the code that does the problem
+running_total=0
+raindropcounter=0 
+raindrops=0 
+while running_total != n:
+    raindropcounter=0
+    running_total=running_total+1 
+    stringtotal=str(running_total)
+    legnth=len(stringtotal)
+    for i in range(len(stringtotal) - 1):
+         num1 = int(stringtotal[i])
+         num2 = int(stringtotal[i + 1])
+         if num1 > num2:
+            raindropcounter += 1
+         if raindropcounter == 2:
+            break
+         elif raindropcounter == 1:
+            raindrops += 1
+#print final output
+print(raindrops)
+    
+        
